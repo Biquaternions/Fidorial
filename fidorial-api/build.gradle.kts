@@ -12,6 +12,7 @@ dependencies {
     api(libs.bundles.adventure)
     api(libs.gson)
     api(libs.guava)
+    api(libs.guice)
     api(libs.jspecify)
     api(libs.slf4j.api)
     api(platform(libs.adventure.bom))
@@ -69,7 +70,7 @@ tasks.javadoc {
 
     opt.bottom(
         "MIT © 2026 Euphyllia Bierque — " +
-            "<a href=\"https://github.com/Euphillya/Fidorial\">GitHub</a>",
+                "<a href=\"https://github.com/Euphillya/Fidorial\">GitHub</a>",
     )
 }
 
@@ -117,7 +118,7 @@ val verifyRegistryDataset =
             if (missing.isNotEmpty()) {
                 throw GradleException(
                     "Registry dataset missing or empty: ${missing.joinToString()}. " +
-                        "Run ':fidorial-api:generateRegistries'.",
+                            "Run ':fidorial-api:generateRegistries'.",
                 )
             }
         }

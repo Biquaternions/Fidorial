@@ -18,6 +18,7 @@ import java.util.Map;
  * @param version      the version
  * @param main         the fully qualified name of the class implementing {@link Plugin}
  * @param authors      the authors
+ * @param services     the service classes
  * @param depends      the identifiers of the plugins that must be loaded before this one
  * @param permissions  the permissions declared by the plugin, keyed by node
  * @param repositories extra Maven repositories used to resolve the plugin libraries
@@ -28,6 +29,7 @@ public record PluginMeta(
         String name,
         String version,
         String main,
+        List<String> services,
         List<String> authors,
         List<String> depends,
         Map<String, PermissionEntry> permissions,
@@ -45,6 +47,7 @@ public record PluginMeta(
         Preconditions.checkArgument(name != null, "The name of a plugin meta must not be null");
         Preconditions.checkArgument(version != null, "The version of a plugin meta must not be null");
         Preconditions.checkArgument(main != null, "The main of a plugin meta must not be null");
+        services = copy(services);
         authors = copy(authors);
         depends = copy(depends);
         permissions = permissions == null ? Map.of() : Map.copyOf(permissions);
@@ -58,12 +61,13 @@ public record PluginMeta(
      * @param name    the human-readable name
      * @param version the version
      * @param main    the fully qualified name of the class implementing {@link Plugin}
+     * @param services     the service classes
      * @param authors the authors
      * @param depends the identifiers of the plugins that must be loaded before this one
      * @since 0.1.0
      */
-    public PluginMeta(final String id, final String name, final String version, final String main, final List<String> authors, final List<String> depends) {
-        this(id, name, version, main, authors, depends, Map.of(), List.of());
+    public PluginMeta(final String id, final String name, final String version, final String main, final List<String> services, final List<String> authors, final List<String> depends) {
+        this(id, name, version, main, services, authors, depends, Map.of(), List.of());
     }
 
     /**
@@ -73,13 +77,14 @@ public record PluginMeta(
      * @param name        the human-readable name
      * @param version     the version
      * @param main        the fully qualified name of the class implementing {@link Plugin}
+     * @param services     the service classes
      * @param authors     the authors
      * @param depends     the identifiers of the plugins that must be loaded before this one
      * @param permissions the permissions declared by the plugin, keyed by node
      * @since 0.1.0
      */
-    public PluginMeta(final String id, final String name, final String version, final String main, final List<String> authors, final List<String> depends, final Map<String, PermissionEntry> permissions) {
-        this(id, name, version, main, authors, depends, permissions, List.of());
+    public PluginMeta(final String id, final String name, final String version, final String main, final List<String> services, final List<String> authors, final List<String> depends, final Map<String, PermissionEntry> permissions) {
+        this(id, name, version, main, services, authors, depends, permissions, List.of());
     }
 
     private static List<String> copy(final @Nullable List<String> list) {

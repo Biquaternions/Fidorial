@@ -10,4 +10,5 @@ module fr.fidorial.test {
     requires net.kyori.adventure.text.minimessage;
     requires net.kyori.adventure.text.serializer.plain;
     requires com.google.gson;
+    requires com.google.guice;
 }
